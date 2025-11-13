@@ -1,0 +1,309 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #1e293b;
+    color: white;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+header {
+    height: 100vh;
+    background: linear-gradient( #0f172a, #1e293b, #0f172a, #1e293b);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%2300ff88" opacity="0.3"/><circle cx="80" cy="80" r="3" fill="%2300ff88" opacity="0.2"/></svg>') repeat;
+    pointer-events: none;
+}
+
+header h1 {
+    font-size: 5.5rem;
+    font-weight: 800;
+    color:#00ff88; 
+    text-shadow: 0 0 40px rgba(0,255,136,0.5);
+    animation: glow 3s ease-in-out infinite alternate;
+}
+
+header p {
+    font-size: 1.5rem;
+    color: #0f172a;
+    margin-top: 20px;
+    font-weight: 300;
+}
+
+nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(17,24,39,0.8);
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: 1px solid rgba(0,255,136,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 20px;
+    border-radius: 25px;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+nav a:hover, nav a.active {
+    background: rgb(129, 217, 175);
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,255,136,0.4);
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background: #1e293b;
+    transition: all 0.4s;
+}
+
+nav a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 40px;
+    background: black;
+    border-radius: 24px;
+    border: 1px solid white;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: white;
+    margin: 50px 0 30px;
+    position: relative;
+    padding-left: 20px;
+}
+
+h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 40px;
+    background: #0f172a;
+    border-radius: 3px;
+}
+
+.highlight {
+    background: rgba(0,255,136,0.08);
+    border: 1px solid rgba(0,255,136,0.2);
+    padding: 25px;
+    border-radius: 16px;
+    margin: 30px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.highlight::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,255,136,0.1), transparent);
+    pointer-events: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 40px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    background: rgba(30,41,59,0.5);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: rgba(0,255,136,0.15);
+    color: white;
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #00ff88;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background: rgba(0,255,136,0.05);
+}
+
+footer {
+    text-align: center;
+    padding: 60px 20px;
+    background: #0a0e17;
+    border-top: 1px solid #1e293b;
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+
+@media (max-width: 768px) {
+    header h1 { font-size: 3.5rem; }
+    header p { font-size: 1.2rem; }
+    nav { 
+        padding: 10px;
+        top: 10px;
+    }
+    nav a { 
+        display: block; 
+        margin: 8px 0; 
+        padding: 12px;
+    }
+    .container { padding: 25px; margin: 20px 15px; }
+    h2 { font-size: 2.2rem; }
+}
+
+.foto-criador {
+    width: 320px;
+    height: 320px;
+    margin: 40px auto;
+    padding: 12px;
+    background: linear-gradient(45deg, #00ff88, #00ffcc);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 30px rgba(0, 255, 136, 0.6),
+        0 0 60px rgba(0, 255, 136, 0.4),
+        inset 0 0 20px rgba(255,255,255,0.2);
+    animation: pulse-border 4s ease-in-out infinite;
+    display: block;
+}
+
+.foto-criador img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid #0f172a;
+    transition: transform 0.4s ease;
+}
+
+.foto-criador:hover img {
+    transform: scale(1.05);
+}
+
+@keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 30px rgba(0,255,136,0.6), 0 0 60px rgba(0,255,136,0.4); }
+    50% { box-shadow: 0 0 50px rgba(0,255,136,0.9), 0 0 100px rgba(0,255,136,0.6); }
+}
+
+.btn-simulador {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 40px;
+  background: #000;
+  color: #00ff88;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+  border: 3px solid #00ff88;
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+  transition: all 0.4s ease;
+  margin: 40px auto;
+  display: block;
+  width: fit-content;
+}
+
+.btn-simulador:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 60px rgba(0, 255, 136, 0.8);
+  background: #00ff88;
+  color: #000;
+}
+
+.btn-icone {
+  background: #00ff88;
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 1rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.onda-efeito {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(0, 255, 136, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.8s ease-out;
+  pointer-events: none;
+}
+
+.btn-simulador:hover .onda-efeito {
+  width: 300px;
+  height: 300px;
+}
